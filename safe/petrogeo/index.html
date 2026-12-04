@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0e1317">
+    <title>Axys PetroGeo — Pesquisa e inovação em petróleo e gás</title>
+    <meta name="description" content="Plataforma de PDI da Axys Safe dedicada à redução de incertezas geológicas em petróleo e gás.">
+    <link rel="canonical" href="https://axysgeosolucoes.com/safe/petrogeo/">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Onest:wght@400;500&display=swap">
+    <link rel="stylesheet" href="../../assets/css/base.css?v=20261123members">
+    <link rel="stylesheet" href="petrogeo.css?v=grau-api">
+    <script defer src="../../assets/js/config.js"></script>
+    <script defer src="../../assets/js/site.js"></script>
+    <script defer src="petrogeo.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+      <a class="wordmark" href="../">Axys Safe</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
+        <a href="../../#areas">Nossas áreas</a>
+        <a href="#pesquisa">Blocos de pesquisa</a>
+        <a href="#metodo">Objetivo da pesquisa</a>
+        <a href="#parcerias">Parcerias em PDI</a>
+      </nav>
+    </header>
+    <main id="conteudo">
+      <section class="pg-intro" aria-labelledby="titulo">
+        <nav class="pg-trail" aria-label="Caminho de navegação"><a href="../../">Início</a> / <a href="../">Axys Safe</a> / <span aria-current="page">Axys PetroGeo</span></nav>
+        <h1 id="titulo">Axys PetroGeo</h1>
+        <p class="pg-lead">Plataforma de pesquisa, desenvolvimento e inovação em petróleo e gás</p>
+        <p>A Axys PetroGeo reúne pesquisas sobre reservatórios de petróleo e gás para reduzir incertezas geológicas e apoiar decisões de investimento.</p>
+        <a class="button" href="#pesquisa">Conheça o primeiro bloco</a>
+      </section>
+      <section class="pg-block" id="pesquisa" aria-labelledby="bloco">
+        <img src="../../lab/assets/testemunhos.jpg" alt="Amostras de rocha dispostas em caixas de testemunhos" width="800" height="600">
+        <div>
+          <p class="pg-label">Primeiro bloco de pesquisa</p>
+          <h2 id="bloco">Qualidade do petróleo entre os poços</h2>
+          <p>O que os dados disponíveis podem revelar sobre a qualidade do petróleo entre os poços? Essa é a pergunta do primeiro bloco de pesquisa.</p>
+          <a class="button pg-api-link" href="#simulacao-api" data-api-link hidden>Explorar a simulação de grau API</a>
+          <a class="text-link" href="#metodo">Saiba mais sobre a pesquisa</a>
+        </div>
+      </section>
+      <section class="pg-api" id="simulacao-api" aria-labelledby="api-titulo" data-api-demo hidden>
+        <h2 id="api-titulo">Grau API ao redor de dois poços</h2>
+        <p class="pg-api-intro">Compare três etapas de um estudo fictício e veja como as amostras dos poços A e B mudam a estimativa de grau API na área ao redor.</p>
+        <div class="pg-api-demo">
+          <figure class="pg-api-figure">
+            <div class="pg-api-map" role="img" aria-label="Mapa ilustrativo da estimativa de grau API em uma área de 6 por 4 quilômetros, com dois poços" aria-describedby="api-nota">
+              <canvas width="360" height="240" data-api-frame="0" class="is-active" aria-hidden="true"></canvas>
+              <canvas width="360" height="240" data-api-frame="1" aria-hidden="true"></canvas>
+              <canvas width="360" height="240" data-api-frame="2" aria-hidden="true"></canvas>
+              <div class="pg-api-grid" aria-hidden="true"></div>
+              <div class="pg-api-well pg-api-well-a" aria-hidden="true"><span>A</span></div>
+              <div class="pg-api-well pg-api-well-b" aria-hidden="true"><span>B</span></div>
+            </div>
+            <figcaption>
+              <p>Grau API estimado · Área ilustrativa de 6 × 4 km</p>
+              <div class="pg-api-scale" aria-label="Escala de 28 a 40 graus API">
+                <div class="pg-api-scale-bar"></div>
+                <div class="pg-api-scale-labels"><span>28 °API</span><span>34 °API</span><span>40 °API</span></div>
+              </div>
+            </figcaption>
+          </figure>
+          <div class="pg-api-panel">
+            <div class="pg-api-controls">
+              <div class="pg-api-control-head">
+                <label for="api-etapa">Etapa do estudo</label>
+                <button type="button" class="button button-quiet" data-api-play>Reproduzir</button>
+              </div>
+              <input type="range" id="api-etapa" min="0" max="2" value="0" step="1" aria-valuetext="Estimativa inicial">
+              <ol class="pg-api-steps" aria-hidden="true"><li>Estimativa inicial</li><li>Amostra A</li><li>Amostra B</li></ol>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <h3 data-api-stage>Estimativa inicial</h3>
+              <dl class="pg-api-readings">
+                <div><dt>Poço A</dt><dd><strong data-api-a></strong><span data-api-a-status>Estimado</span></dd></div>
+                <div><dt>Poço B</dt><dd><strong data-api-b></strong><span data-api-b-status>Estimado</span></dd></div>
+              </dl>
+              <p class="pg-api-note" id="api-nota" data-api-note></p>
+            </div>
+          </div>
+        </div>
+        <p class="pg-api-disclaimer">Simulação com dados fictícios. As cores mudam porque novas amostras revisam a estimativa. As medições simuladas correspondem aos pontos dos poços.</p>
+      </section>
+      <section class="pg-method" id="metodo" aria-labelledby="objetivo-titulo">
+        <h2 id="objetivo-titulo">Redução de incertezas geológicas</h2>
+        <p class="pg-opening">O estudo busca identificar onde os dados existentes sustentam uma interpretação sobre os fluidos do reservatório e onde uma nova medição pode trazer informação relevante para a decisão.</p>
+      </section>
+      <section class="pg-contact" id="parcerias">
+        <h2>Parcerias em PDI</h2>
+        <p>Para conversar sobre dados, métodos ou cooperação neste bloco de pesquisa, entre em contato com a equipe da Axys.</p>
+        <a class="button" data-mail="safe" data-subject="Parceria em PDI — Axys PetroGeo" href="mailto:lab@axysgeosolucoes.com?subject=Parceria%20em%20PDI%20%E2%80%94%20Axys%20PetroGeo">Conversar sobre a pesquisa</a>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-row"><p><a href="../">Voltar à Axys Safe</a> · <a href="../../#areas">Nossas áreas</a></p><p>Axys Geotecnologias · Belém, Pará</p></div>
+      <p class="credits"><a href="../../creditos/">Créditos e licenças das imagens</a></p>
+    </footer>
+  </body>
+</html>

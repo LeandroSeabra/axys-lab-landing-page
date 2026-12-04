@@ -1,5 +1,5 @@
 /*
- * Axys Geo Soluções — dados da empresa usados em todas as páginas.
+ * Axys Geotecnologias — dados da empresa usados em todas as páginas.
  *
  * ESTE É O ÚNICO ARQUIVO QUE PRECISA SER EDITADO PARA ATUALIZAR CONTATOS E DADOS.
  * Campos vazios ("") ficam escondidos ou aparecem como espaço reservado
@@ -12,8 +12,8 @@ window.AXYS = {
   mostrarEspacosReservados: false,
 
   empresa: {
-    nome: "Axys Geo Soluções",
-    razaoSocial: "",          // ex.: "Axys Geo Soluções Ltda."
+    nome: "Axys Geotecnologias",
+    razaoSocial: "",          // ex.: "Axys Geotecnologias Ltda."
     cnpj: "",                 // ex.: "00.000.000/0001-00"
     endereco: "",             // ex.: "Av. Exemplo, 123, Umarizal"
     cidade: "Belém",
