@@ -1,4 +1,4 @@
-# Site da Axys Geo Soluções
+# Site da Axys Geotecnologias
 
 Site estático (HTML, CSS e JavaScript), com geração editorial em Python, publicado pelo GitHub Pages em
 **https://axysgeosolucoes.com**. Tudo o que estiver na branch `main` vai ao ar em cerca de um minuto.
@@ -130,7 +130,7 @@ e abra http://127.0.0.1:8765/
 ### Google Meu Negócio (Perfil da Empresa no Google)
 
 1. Acesse https://business.google.com com a conta Google da empresa.
-2. Cadastre "Axys Geo Soluções", categoria **Serviço de geofísica** (ou "Empresa de engenharia"),
+2. Cadastre "Axys Geotecnologias", categoria **Serviço de geofísica** (ou "Empresa de engenharia"),
    endereço em Belém (ou área de atendimento, se não houver atendimento no local).
 3. Informe telefone, site `https://axysgeosolucoes.com` e horário.
 4. Confirme pelo código que o Google envia (carta, telefone ou vídeo).

@@ -3,6 +3,21 @@
 body.safe { --accent: #e8b45c; --accent-hover: #f1c987; --amber-soft: rgba(232, 180, 92, 0.16); }
 .safe .site-nav a { color: var(--ink); }
 
+.s-entry { padding: clamp(90px, 9vw, 144px) var(--m) 0; }
+.s-entry h1 { font-size: var(--step-display); margin: 12px 0 36px; }
+.s-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.s-paths article { background: var(--surface); display: flex; flex-direction: column; }
+.s-paths img { width: 100%; height: clamp(125px, 15vw, 215px); object-fit: cover; }
+.s-paths article > div { display: flex; flex: 1; flex-direction: column; align-items: start; gap: 14px; padding: clamp(20px, 3vw, 36px); }
+.s-paths h2 { font-size: var(--step-lead); line-height: 1.18; }
+.s-paths p { max-width: 52ch; color: var(--muted); }
+.s-paths .text-link { margin-top: auto; color: var(--accent); }
+.s-hero-copy > h3 { grid-column: span 6; }
+@media (max-width: 720px) {
+  .s-paths { grid-template-columns: 1fr; }
+  .s-hero-copy > h3 { grid-column: 1 / -1; }
+}
+
 /* Hero: o monitor em cima, o nome embaixo */
 .s-hero { padding: 88px var(--m) 0; display: grid; gap: clamp(32px, 4vw, 52px); }
 .s-monitor { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); background: var(--surface); }

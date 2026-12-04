@@ -177,7 +177,7 @@ def build(root):
         listing = listing.replace('1 conteúdos para explorar', '1 conteúdo para explorar')
     if not posts:
         listing = listing.replace('<div id="empty" hidden>', '<div id="empty">').replace('Nenhum conteúdo encontrado.', 'Os primeiros conteúdos chegam em breve.')
-    pages['index.html'] = shell('Portal Axys: geologia, geofísica e território', 'Artigos, guias e notícias sobre geologia, geofísica, água subterrânea, topografia e monitoramento. Um portal da Axys Geo Soluções.', '/conteudos/', '/assets/og/home.jpg', listing)
+    pages['index.html'] = shell('Portal Axys: geologia, geofísica e território', 'Artigos, guias e notícias sobre geologia, geofísica, água subterrânea, topografia e monitoramento. Um portal da Axys Geotecnologias.', '/conteudos/', '/assets/og/home.jpg', listing)
     def collection(path, title, description, selected, eyebrow):
         empty = '' if selected else '<div class="portal-news-empty"><h2>Ainda não há notícias publicadas.</h2><p>Você pode consultar os artigos e guias já disponíveis no portal.</p><a class="text-link" href="/conteudos/#biblioteca">Explorar os artigos ↗</a></div>'
         content = templates['collection'].substitute(label=e(title), title=e(title), description=e(description), eyebrow=e(eyebrow), count=len(selected), count_label='publicação' if len(selected) == 1 else 'publicações', cards=''.join(map(card, selected)), empty=empty)
@@ -231,7 +231,7 @@ def build(root):
         related = [published[slug] for slug in post.get('related', []) if slug in published][:2]
         values['related'] = '<section class="related wrap"><h2>Continue explorando</h2><div class="cards">'+''.join(map(card, related))+'</div></section>' if related else ''
         path = f'/conteudos/{post["slug"]}/'
-        structured = {'@context':'https://schema.org', '@type':'NewsArticle' if post['type']=='Notícias' else 'BlogPosting', 'headline':post['title'], 'description':post['description'], 'datePublished':post['date'], 'author':{'@type':'Organization','name':post['author']}, 'publisher':{'@type':'Organization','name':'Axys Geo Soluções','url':DOMAIN}, 'image':DOMAIN+post['image'], 'mainEntityOfPage':DOMAIN+path, 'inLanguage':'pt-BR'}
+        structured = {'@context':'https://schema.org', '@type':'NewsArticle' if post['type']=='Notícias' else 'BlogPosting', 'headline':post['title'], 'description':post['description'], 'datePublished':post['date'], 'author':{'@type':'Organization','name':post['author']}, 'publisher':{'@type':'Organization','name':'Axys Geotecnologias','url':DOMAIN}, 'image':DOMAIN+post['image'], 'mainEntityOfPage':DOMAIN+path, 'inLanguage':'pt-BR'}
         if post.get('updated'):
             structured['dateModified'] = post['updated']
         structured['articleSection'] = [TOPICS[key][0] for key in post['topics']]

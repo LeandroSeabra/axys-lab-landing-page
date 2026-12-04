@@ -18,11 +18,11 @@
   const T = EN ? {
     sending: "Sending…", sent: "Message sent.", fail: (to) => `Could not send right now. Write to ${to} or try again.`,
     opening: "Opening your e-mail app with the message ready…", wa: "WhatsApp", waLabel: "Chat on WhatsApp", copied: "Copied", copyFail: "Select and copy",
-    menu: "Menu", close: "Close", ph: "To be added", waDefault: "Hello! I found Axys Geo Soluções online.",
+    menu: "Menu", close: "Close", ph: "To be added", waDefault: "Hello! I found Axys Geotecnologias online.",
   } : {
     sending: "Enviando…", sent: "Mensagem enviada.", fail: (to) => `Não foi possível enviar agora. Escreva para ${to} ou tente de novo.`,
     opening: "Abrindo o seu programa de e-mail com a mensagem pronta…", wa: "WhatsApp", waLabel: "Conversar pelo WhatsApp", copied: "Copiado", copyFail: "Selecione e copie",
-    menu: "Menu", close: "Fechar", ph: "A preencher", waDefault: "Olá! Vim pelo site da Axys Geo Soluções.",
+    menu: "Menu", close: "Fechar", ph: "A preencher", waDefault: "Olá! Vim pelo site da Axys Geotecnologias.",
   };
 
   const get = (path) => path.split(".").reduce((o, k) => (o && o[k] !== undefined ? o[k] : ""), C);
@@ -236,7 +236,7 @@
         button.disabled = true;
         say(T.sending);
         try {
-          const payload = { access_key: C.formularioChave, subject, from_name: EN ? "Axys Geo Soluções website (EN)" : "Site Axys Geo Soluções", area, ...Object.fromEntries(data.entries()) };
+          const payload = { access_key: C.formularioChave, subject, from_name: EN ? "Axys Geotecnologias website (EN)" : "Site Axys Geotecnologias", area, ...Object.fromEntries(data.entries()) };
           const res = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) });
           const json = await res.json().catch(() => ({}));
           if (!res.ok || json.success === false) throw new Error(json.message || res.statusText);
